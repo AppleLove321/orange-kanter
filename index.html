@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Orange kantljus</title>
+<meta name="claude:search" content="En helskärmssida där skärmens kanter lyser orange, som ett omgivande kantljus. Man kan gå till helskärm och justera styrkan med ett reglage. Mörk bakgrund med mjukt orange sken längs alla fyra kanter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --bg: #0d0b09;
+    --glow: #ff7a00;
+    --text: #f1e6d9;
+    --size: 90px;
+    --blur: 160px;
+    box-sizing: border-box;
+  }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .edge {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    box-shadow:
+      inset 0 0 var(--blur) calc(var(--size) * -0.2) var(--glow),
+      inset 0 0 calc(var(--blur) * 0.4) calc(var(--size) * -0.45) var(--glow);
+    border: 2px solid var(--glow);
+    opacity: 0.95;
+  }
+  main {
+    height: 100%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 1.25rem; padding: env(safe-area-inset-top, 0px) 1.5rem env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box; text-align: center; position: relative; z-index: 2;
+  }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 500; margin: 0; }
+  label { display: flex; align-items: center; gap: .75rem; font-size: .95rem; }
+  input[type=range] { accent-color: var(--glow); width: min(60vw, 260px); }
+  button {
+    background: var(--glow); color: #1a0d00; border: 0; border-radius: 8px;
+    padding: .7rem 1.2rem; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  body.fs .ui { opacity: 0; transition: opacity .4s; }
+  body.fs main:hover .ui { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="edge"></div>
+<main>
+  <div class="ui" style="display:contents">
+    <h1>Orange kantljus</h1>
+    <label>Styrka <input id="s" type="range" min="30" max="200" value="90" aria-label="Styrka på ljuset"></label>
+    <button id="fs">Helskärm</button>
+  </div>
+</main>
+<script>
+  var root = document.documentElement;
+  document.getElementById('s').addEventListener('input', function (e) {
+    root.style.setProperty('--size', e.target.value + 'px');
+    root.style.setProperty('--blur', (e.target.value * 1.8) + 'px');
+  });
+  function toggleFs() {
+    if (!document.fullscreenElement) {
+      (root.requestFullscreen || function(){}).call(root);
+    } else {
+      document.exitFullscreen();
+    }
+  }
+  document.getElementById('fs').addEventListener('click', toggleFs);
+  document.addEventListener('keydown', function (e) { if (e.key === 'f' || e.key === 'F') toggleFs(); });
+  document.addEventListener('fullscreenchange', function () {
+    document.body.classList.toggle('fs', !!document.fullscreenElement);
+  });
+</script>
+</body>
+</html>
